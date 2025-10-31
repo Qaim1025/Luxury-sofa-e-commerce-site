@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Luxury Lounge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        /* Additional styles specific to the products page */
+        .btn-add-to-cart {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .btn-add-to-cart:hover {
+            background-color: #7a6348;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .product-card .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .product-card .price {
+            margin-top: auto;
+        }
+        
+        /* Modal styles */
+        #modal {
+            position: fixed;
+            display: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            text-align: center;
+            width: 400px;
+            max-width: 90%;
+        }
+        
+        #overlay {
+            position: fixed;
+            display: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9998;
+        }
+        
+        .modal-product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-product-name {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .modal-product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-continue-shopping {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: var(--dark-color);
+        }
+        
+        .btn-continue-shopping:hover {
+            background-color: #e9ecef;
+        }
+        
+        .btn-view-cart {
+            background-color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            color: white;
+        }
+        
+        .btn-view-cart:hover {
+            background-color: #7a6348;
+        }
+        
+        .success-icon {
+            color: #28a745;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Luxury Lounge</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="section-title">Our Premium Collection</h2>
+        
+        <div class="row">
+            <!-- Product 1 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1582582621959-48d27397dc69?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Modern Sectional Sofa">
+                    <div class="card-body">
+                        <h5 class="card-title">Modern Sectional</h5>
+                        <p class="card-text">Spacious L-shaped sofa perfect for family gatherings and entertainment spaces.</p>
+                        <div class="price">$2,499</div>
+                        <button class="btn btn-add-to-cart" data-product="Modern Sectional" data-price="$2,499" data-image="https://images.unsplash.com/photo-1582582621959-48d27397dc69?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Leather Chesterfield">
+                    <div class="card-body">
+                        <h5 class="card-title">Leather Chesterfield</h5>
+                        <p class="card-text">Classic tufted leather sofa with timeless elegance and superior comfort.</p>
+                        <div class="price">$3,299</div>
+                        <button class="btn btn-add-to-cart" data-product="Leather Chesterfield" data-price="$3,299" data-image="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Contemporary Loveseat">
+                    <div class="card-body">
+                        <h5 class="card-title">Contemporary Loveseat</h5>
+                        <p class="card-text">Compact two-seater with modern design, ideal for smaller living spaces.</p>
+                        <div class="price">$1,599</div>
+                        <button class="btn btn-add-to-cart" data-product="Contemporary Loveseat" data-price="$1,599" data-image="https://images.unsplash.com/photo-1540574163026-643ea20ade25?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Velvet Settee">
+                    <div class="card-body">
+                        <h5 class="card-title">Velvet Settee</h5>
+                        <p class="card-text">Luxurious velvet upholstery with elegant curves and deep seating comfort.</p>
+                        <div class="price">$1,899</div>
+                        <button class="btn btn-add-to-cart" data-product="Velvet Settee" data-price="$1,899" data-image="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Modular Sofa">
+                    <div class="card-body">
+                        <h5 class="card-title">Modular Sofa</h5>
+                        <p class="card-text">Customizable configuration to fit any room layout with versatile pieces.</p>
+                        <div class="price">$2,799</div>
+                        <button class="btn btn-add-to-cart" data-product="Modular Sofa" data-price="$2,799" data-image="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Mid-Century Sofa">
+                    <div class="card-body">
+                        <h5 class="card-title">Mid-Century Classic</h5>
+                        <p class="card-text">Retro-inspired design with tapered legs and clean lines for vintage charm.</p>
+                        <div class="price">$2,199</div>
+                        <button class="btn btn-add-to-cart" data-product="Mid-Century Classic" data-price="$2,199" data-image="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 7 -->
+            <div class="col-lg-3 col-md-4 col-sm-6" ">
+                <div class="card product-card">
+                    <img src="https://m.media-amazon.com/images/I/813Jzt3bSuL._AC_SY300_SX300_QL70_FMwebp_.jpg" class="card-img-top" alt="Chaise Lounge">
+                    <div class="card-body">
+                        <h5 class="card-title">Chaise Lounge</h5>
+                        <p class="card-text">Elegant reclining sofa perfect for reading nooks and relaxation corners.</p>
+                        <div class="price">$1,799</div>
+                        <button class="btn btn-add-to-cart" data-product="Chaise Lounge" data-price="$1,799" data-image="https://images.unsplash.com/photo-1600573472550-8090f3b61a8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 8 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1601760561441-16420502c7e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Convertible Sleeper">
+                    <div class="card-body">
+                        <h5 class="card-title">Convertible Sleeper</h5>
+                        <p class="card-text">Multi-functional sofa that transforms into a comfortable bed for guests.</p>
+                        <div class="price">$2,399</div>
+                        <button class="btn btn-add-to-cart" data-product="Convertible Sleeper" data-price="$2,399" data-image="https://images.unsplash.com/photo-1601760561441-16420502c7e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 9 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Boucle Sofa">
+                    <div class="card-body">
+                        <h5 class="card-title">Boucle Sofa</h5>
+                        <p class="card-text">Trendy textured fabric with soft curves and contemporary design elements.</p>
+                        <div class="price">$2,599</div>
+                        <button class="btn btn-add-to-cart" data-product="Boucle Sofa" data-price="$2,599" data-image="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 10 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Recliner Sofa">
+                    <div class="card-body">
+                        <h5 class="card-title">Recliner Sofa</h5>
+                        <p class="card-text">Power reclining mechanism with built-in USB ports and cup holders.</p>
+                        <div class="price">$3,499</div>
+                        <button class="btn btn-add-to-cart" data-product="Recliner Sofa" data-price="$3,499" data-image="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 11 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Camelback Sofa">
+                    <div class="card-body">
+                        <h5 class="card-title">Camelback Sofa</h5>
+                        <p class="card-text">Traditional design with elegant arched back and rolled arms for formal spaces.</p>
+                        <div class="price">$2,899</div>
+                        <button class="btn btn-add-to-cart" data-product="Camelback Sofa" data-price="$2,899" data-image="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 12 -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Sleek Minimalist">
+                    <div class="card-body">
+                        <h5 class="card-title">Sleek Minimalist</h5>
+                        <p class="card-text">Low-profile design with clean lines and premium fabric for modern interiors.</p>
+                        <div class="price">$1,999</div>
+                        <button class="btn btn-add-to-cart" data-product="Sleek Minimalist" data-price="$1,999" data-image="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal and Overlay -->
+    <div id="overlay"></div>
+    <div id="modal">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Item Added to Cart</h3>
+        <img id="modal-product-image" class="modal-product-image" src="" alt="Product Image">
+        <h4 id="modal-product-name" class="modal-product-name"></h4>
+        <div id="modal-product-price" class="modal-product-price"></div>
+        <p>Your item has been successfully added to your shopping cart.</p>
+        <div class="modal-buttons">
+            <button id="closeModal" class="modal-btn btn-continue-shopping">Continue Shopping</button>
+            <button id="viewCart" class="modal-btn btn-view-cart">View Cart</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Luxury Lounge</h4>
+                    <p>Premium sofas for your comfort and style. Transforming living spaces since 2010.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a><br>
+                        <a href="products.html">Products</a><br>
+                        <a href="about.html">About Us</a><br>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Furniture Street, Design District</p>
+                    <p><i class="fas fa-phone me-2"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@luxurylounge.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2023 Luxury Lounge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Add to cart button click handler
+            $(".btn-add-to-cart").click(function() {
+                // Get product details from data attributes
+                const productName = $(this).data("product");
+                const productPrice = $(this).data("price");
+                const productImage = $(this).data("image");
+                
+                // Update modal content with product details
+                $("#modal-product-name").text(productName);
+                $("#modal-product-price").text(productPrice);
+                $("#modal-product-image").attr("src", productImage);
+                
+                // Show modal and overlay
+                $("#overlay").fadeIn();
+                $("#modal").fadeIn();
+                
+                // In a real application, you would add the product to a cart object/array
+                console.log(`Added to cart: ${productName} - ${productPrice}`);
+            });
+            
+            // Close modal button
+            $("#closeModal").click(function() {
+                $("#overlay").fadeOut();
+                $("#modal").fadeOut();
+            });
+            
+            // View cart button
+            $("#viewCart").click(function() {
+                // In a real application, this would redirect to the cart page
+                alert("This would redirect to the shopping cart page in a real application.");
+                $("#overlay").fadeOut();
+                $("#modal").fadeOut();
+            });
+            
+            // Close modal when clicking on overlay
+            $("#overlay").click(function() {
+                $("#overlay").fadeOut();
+                $("#modal").fadeOut();
+            });
+            
+            // Close modal with Escape key
+            $(document).keyup(function(e) {
+                if (e.key === "Escape") {
+                    $("#overlay").fadeOut();
+                    $("#modal").fadeOut();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
